@@ -3,7 +3,7 @@ const { ProductCreate, getAllProducts, getProductById } = require('../Controller
 const { createCategory, getAllCategories, getCategoryById } = require('../Controller/CategoryController');
 const { jwtAuthMiddleware } = require('../jwt');
 const { register, login } = require('../Controller/UserController');
-const { addToCart, getCart } = require('../Controller/CartController');
+const { addToCart, getCart, decreaseItemQuantity, removeFromCart, increaseItemQuantity } = require('../Controller/CartController');
 const router = express.Router();
 
 // Product Routes
@@ -27,5 +27,8 @@ router.post('/login', login)
 
 router.post('/addToCart', jwtAuthMiddleware, addToCart);
 router.get('/getCart', jwtAuthMiddleware, getCart);
+router.post('/decreaseItemQuantity', jwtAuthMiddleware, decreaseItemQuantity);
+router.post('/increaseItemQuantity', jwtAuthMiddleware, increaseItemQuantity);
+router.post('/removeFromCart', jwtAuthMiddleware, removeFromCart);
 
 module.exports = router;
